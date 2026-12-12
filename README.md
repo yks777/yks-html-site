@@ -4,6 +4,8 @@
 
 ![HTML5](https://img.shields.io/badge/HTML5-semântico-orange) ![CSS3](https://img.shields.io/badge/CSS3-modular-blue) ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-yellow) ![Dependências](https://img.shields.io/badge/dependências-zero-success) ![Deploy](https://img.shields.io/badge/deploy-GitHub%20Pages-lightgrey)
 
+**🌐 Site online:** [https://yks777.github.io/yks-html-site/](https://yks777.github.io/yks-html-site/)
+
 ---
 
 ## Sumário
@@ -190,7 +192,7 @@ Como é 100% estático, basta publicar a pasta:
 
 1. Suba os arquivos (`index.html`, `*.css`, `*.js`) para um repositório Git.
 2. Em **Settings → Pages**, escolha a branch e a pasta raiz `/`.
-3. Acesse a URL `https://<usuario>.github.io/<repo>/`.
+3. Acesse o site em [https://yks777.github.io/yks-html-site/](https://yks777.github.io/yks-html-site/).
 
 Nenhum passo de build é necessário.
 
