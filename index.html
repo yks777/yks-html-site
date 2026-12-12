@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YKS HTML — Editor & Preview</title>
+  <meta name="description" content="Editor de HTML com preview em tempo real, templates e snippets. Estética CRT phosphor-purple.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a050f'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23a855f7' font-family='monospace'>&lt;/&gt;</text></svg>">
+</head>
+<body>
+  <div class="scanlines"></div>
+
+  <div class="terminal-window">
+    <div class="title-bar">
+      <div class="traffic-lights"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <div class="path-label">~/yks-html/index.html</div>
+    </div>
+
+    <div class="command-line">
+      <span class="prompt">$</span>
+      <span class="command-text" id="commandText">yks-html --serve</span>
+      <span class="cursor blink">█</span>
+    </div>
+
+    <div class="main-split">
+      <!-- EDITOR -->
+      <div class="editor-section" id="editorSection">
+        <div class="panel-header">
+          <span class="panel-label">[FONTE]</span>
+          <span class="line-count" id="lineCount">1 lines</span>
+        </div>
+        <div class="editor-wrapper">
+          <div class="line-numbers" id="lineNumbers">1</div>
+          <textarea id="fonte" name="fonte" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="$ digite ou cole seu HTML aqui..."><style>
+  * { box-sizing: border-box; }
+  .yks-shell {
+    --black:#050308; --panel:#0b0610; --panel-top:#110a18; --edge:#2a0d45;
+    --edge2:#482064; --purple:#a855f7; --lilac:#c084fc; --white:#f3edff;
+    --text:#a390b5; --muted:#6e5680; --green:#4ade80; --yellow:#facc15;
+    max-width:920px; margin:0 auto; padding:22px 20px 38px;
+    color:var(--text); font:12px/1.65 'JetBrains Mono','IBM Plex Mono',monospace;
+  }
+  .yks-shell * { box-sizing:border-box; }
+  .yks-shell .terminal { overflow:hidden; border:1px solid var(--edge2); border-radius:7px; background:var(--black); box-shadow:0 0 36px rgba(112,39,158,.12),0 18px 56px rgba(0,0,0,.4); }
+  .yks-shell .bar { display:flex; align-items:center; gap:7px; padding:9px 12px; background:var(--panel-top); border-bottom:1px solid var(--edge); }
+  .yks-shell .lamp { width:9px; height:9px; border-radius:50%; background:#592d78; }
+  .yks-shell .lamp:first-child { background:#a855f7; }
+  .yks-shell .lamp:nth-child(2) { background:#7c3aed; }
+  .yks-shell .bar-title { margin:auto; padding-right:40px; color:#76578c; font-size:10px; }
+  .yks-shell .body { padding:clamp(17px,4vw,34px); background:radial-gradient(ellipse at 50% 0,rgba(128,48,177,.09),transparent 58%),var(--black); }
+  .yks-shell .prompt { color:var(--purple); font-weight:700; }
+  .yks-shell .cmd { color:var(--white); }
+  .yks-shell .output { margin:7px 0 0; color:#af9cbd; }
+  .yks-shell .green { color:var(--green); }
+  .yks-shell .violet { color:var(--lilac); }
+  .yks-shell .dim { color:var(--muted); }
+  .yks-shell .cursor { display:inline-block; width:7px; height:14px; margin-left:4px; vertical-align:-2px; background:var(--purple); animation:ys-blink 1s steps(2,start) infinite; }
+  @keyframes ys-blink { to { visibility:hidden; } }
+  .yks-shell .banner { margin:17px 0 14px; padding:15px; border:1px solid var(--edge); border-left:2px solid var(--purple); background:linear-gradient(90deg,rgba(168,85,247,.08),rgba(168,85,247,.012)); }
+  .yks-shell .logo { margin:0; color:var(--lilac); font-size:clamp(18px,4vw,30px); line-height:1.2; font-weight:700; letter-spacing:.045em; text-shadow:0 0 18px rgba(168,85,247,.28); }
+  .yks-shell .banner p { margin:7px 0 0; color:#b7a5c5; font-size:11px; }
+  .yks-shell .banner strong { color:var(--white); }
+  .yks-shell .system { display:flex; flex-wrap:wrap; gap:7px 17px; padding:10px 0; border-top:1px dashed #2a1737; border-bottom:1px dashed #2a1737; color:#927ba2; font-size:9px; }
+  .yks-shell .system b { color:#dbcee4; font-weight:500; }
+  .yks-shell .block { margin-top:23px; }
+  .yks-shell .commandline { margin:0 0 10px; color:#ddc4f2; font-size:11px; font-weight:700; }
+  .yks-shell .commandline .number { color:#67437e; font-weight:400; }
+  .yks-shell .description { margin:0 0 12px; color:#aa98b8; font-size:10px; }
+  .yks-shell .description strong { color:#e5d9ef; }
+  .yks-shell .feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+  .yks-shell .feature { padding:10px; border:1px solid #28133a; background:#0a0610; transition:border-color .18s,background .18s; }
+  .yks-shell .feature:hover { border-color:#62328a; background:#100819; }
+  .yks-shell .feature b { display:block; color:#e4d7ef; font-size:10px; font-weight:600; }
+  .yks-shell .feature b i { margin-right:6px; color:var(--purple); font-style:normal; }
+  .yks-shell .feature p { margin:4px 0 0; color:#907d9e; font-size:9px; line-height:1.55; }
+  .yks-shell .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+  .yks-shell .step { padding:10px; border:1px solid #28133a; background:#0a0610; }
+  .yks-shell .step .n { color:var(--purple); font-size:9px; font-weight:700; }
+  .yks-shell .step strong { display:block; margin:3px 0; color:#e4d7ef; font-size:10px; }
+  .yks-shell .step span:last-child { display:block; color:#907d9e; font-size:9px; line-height:1.55; }
+  .yks-shell .list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+  .yks-shell .list span { padding:5px 7px; border:1px solid #2c1740; background:#0b0710; color:#ab98b9; font-size:9px; }
+  .yks-shell .list em { margin-right:5px; color:#81509f; font-style:normal; }
+  .yks-shell .palette { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:5px; }
+  .yks-shell .swatch { min-width:0; padding:18px 6px 6px; border:1px solid #30203b; font-size:8px; color:#f3edff; }
+  .yks-shell .swatch code { display:block; margin-top:2px; color:inherit; font:inherit; opacity:.75; }
+  .yks-shell .stack { display:flex; flex-wrap:wrap; gap:5px; }
+  .yks-shell .chip { padding:4px 7px; border:1px solid #311a45; background:#0b0710; color:#a997b7; font-size:9px; }
+  .yks-shell .info { margin-top:12px; padding:9px 11px; border:1px dashed #512c70; background:rgba(168,85,247,.045); color:#bda9ce; font-size:9px; }
+  .yks-shell .info strong { color:var(--lilac); }
+  .yks-shell .keys { display:flex; flex-wrap:wrap; gap:8px 14px; margin-top:10px; color:#9884a6; font-size:9px; }
+  .yks-shell kbd { padding:2px 5px; border:1px solid #47235f; border-radius:3px; background:#140b1d; color:#d7b5f3; font:inherit; }
+  .yks-shell .end { display:flex; justify-content:space-between; flex-wrap:wrap; gap:7px; margin-top:24px; padding-top:10px; border-top:1px solid #281337; color:#735b83; font-size:9px; }
+  .yks-shell .end strong { color:var(--purple); }
+  .yks-shell .scanline { height:5px; background:repeating-linear-gradient(0deg,transparent 0 1px,rgba(0,0,0,.3) 1px 2px); opacity:.55; }
+  @media(max-width:650px) { .yks-shell { padding:12px 8px 24px; } .yks-shell .body { padding:16px 13px; } .yks-shell .feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .yks-shell .list { grid-template-columns:repeat(2,minmax(0,1fr)); } .yks-shell .palette { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+  @media(max-width:400px) { .yks-shell .feature-grid,.yks-shell .steps { grid-template-columns:1fr; } }
+  @media(prefers-reduced-motion:reduce) { .yks-shell .cursor { animation:none; } }
+</style>
+
+<div class="yks-shell">
+  <div class="terminal">
+    <div class="bar"><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i><span class="bar-title">~/yks-html — interactive shell</span></div>
+    <main class="body">
+      <div><span class="prompt">guest@yks-html:~$</span> <span class="cmd">yks-html --help</span></div>
+      <div class="banner">
+        <h1 class="logo">YKS-HTML <span class="dim">//</span> PLAYGROUND</h1>
+        <p>Um editor de <strong>HTML no navegador</strong>, com preview ao vivo e visual de terminal CRT roxo. Escreva na fonte, veja a página renderizada e experimente sem instalar nada.</p>
+      </div>
+      <div class="system">
+        <span><i class="green">[OK]</i> editor com linhas</span><span><i class="green">[OK]</i> preview ao vivo</span><span><i class="green">[OK]</i> autosave local</span><span><b>8 templates</b></span><span><b>v1.0.0</b></span>
+      </div>
+
+      <section class="block">
+        <h2 class="commandline"><span class="number">01</span> &nbsp;<span class="prompt">$</span> cat about.txt</h2>
+        <p class="description">O <strong>YKS-HTML</strong> é um playground para criar e testar páginas HTML. Digite ou cole o código no painel <strong>FONTE</strong>; o painel <strong>PREVIEW</strong> mostra o resultado automaticamente. Seus snippets e o autosave ficam no armazenamento local deste navegador.</p>
+      </section>
+
+      <section class="block">
+        <h2 class="commandline"><span class="number">02</span> &nbsp;<span class="prompt">$</span> yks-html --features</h2>
+        <div class="feature-grid">
+          <article class="feature"><b><i>&gt;_</i>Editor de código</b><p>Numeração de linhas, tecla Tab para indentação e rolagem sincronizada.</p></article>
+          <article class="feature"><b><i>[ ]</i>Preview ao vivo</b><p>Confira o resultado renderizado em um painel isolado enquanto edita.</p></article>
+          <article class="feature"><b><i>[+]</i>Save / Load</b><p>Guarde e carregue até 50 snippets no navegador, sem criar conta.</p></article>
+          <article class="feature"><b><i>[~]</i>Autosave</b><p>O conteúdo atual da fonte é salvo automaticamente a cada cinco segundos.</p></article>
+          <article class="feature"><b><i>[*]</i>Templates</b><p>Oito exemplos prontos para acelerar o início de um projeto.</p></article>
+          <article class="feature"><b><i>[↓]</i>Copiar e baixar</b><p>Copie o código ou exporte sua página como arquivo .html.</p></article>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2 class="commandline"><span class="number">03</span> &nbsp;<span class="prompt">$</span> cat workflow.txt</h2>
+        <div class="steps">
+          <div class="step"><span class="n">STEP 01</span><strong>Escreva</strong><span>Digite ou cole HTML no painel FONTE; trechos e documentos completos funcionam.</span></div>
+          <div class="step"><span class="n">STEP 02</span><strong>Visualize</strong><span>Acompanhe sua página no PREVIEW, que atualiza após uma breve pausa.</span></div>
+          <div class="step"><span class="n">STEP 03</span><strong>Exporte</strong><span>Salve um snippet, copie o código ou baixe um arquivo .html.</span></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2 class="commandline"><span class="number">04</span> &nbsp;<span class="prompt">$</span> ls ./templates</h2>
+        <div class="list">
+          <span><em>[01]</em>HTML5 básico</span><span><em>[02]</em>Flexbox</span><span><em>[03]</em>CSS Grid</span><span><em>[04]</em>Formulário</span><span><em>[05]</em>Animação CSS</span><span><em>[06]</em>Canvas JS</span><span><em>[07]</em>Tabela</span><span><em>[08]</em>Cards</span>
+        </div>
+        <div class="info"><strong>TIP:</strong> use <strong>[Templates]</strong> na barra de ferramentas para carregar um exemplo na fonte.</div>
+        <div class="keys"><span>ATALHOS:</span><span><kbd>Ctrl</kbd>+<kbd>S</kbd> salvar</span><span><kbd>Ctrl</kbd>+<kbd>Enter</kbd> testar</span><span><kbd>Esc</kbd> sair da tela cheia</span></div>
+      </section>
+
+      <section class="block">
+        <h2 class="commandline"><span class="number">05</span> &nbsp;<span class="prompt">$</span> cat palette.txt</h2>
+        <p class="description">Fósforo roxo sobre fundo escuro: uma paleta inspirada em monitores CRT.</p>
+        <div class="palette">
+          <div class="swatch" style="background:#000000">canvas<code>#000000</code></div><div class="swatch" style="background:#0a050f">panel<code>#0a050f</code></div><div class="swatch" style="background:#2a0d45">border<code>#2a0d45</code></div><div class="swatch" style="background:#581c87">faint<code>#581c87</code></div><div class="swatch" style="background:#7c3aed">dim<code>#7c3aed</code></div><div class="swatch" style="background:#a855f7">accent<code>#a855f7</code></div><div class="swatch" style="background:#c084fc;color:#170d20">highlight<code>#c084fc</code></div><div class="swatch" style="background:#f3edff;color:#170d20">heading<code>#f3edff</code></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2 class="commandline"><span class="number">06</span> &nbsp;<span class="prompt">$</span> yks-html --stack</h2>
+        <div class="stack"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript vanilla</span><span class="chip">localStorage</span><span class="chip">iframe srcdoc</span><span class="chip">GitHub Pages</span><span class="chip">zero dependências</span></div>
+        <div class="info"><strong>Privacidade:</strong> o código e os snippets ficam neste navegador; o site não exige login nem envia seu conteúdo para um servidor.</div>
+      </section>
+
+      <div class="block"><span class="prompt">guest@yks-html:~$</span> <span class="cmd">echo "happy coding"</span><span class="cursor"></span></div>
+      <footer class="end"><span><strong>YKS-HTML</strong> · editor leve para experimentar</span><span>HTML / CSS / JS · CRT phosphor-purple</span></footer>
+    </main>
+    <div class="scanline"></div>
+  </div>
+</div></textarea>
+        </div>
+      </div>
+
+      <!-- PREVIEW -->
+      <div class="preview-section" id="previewSection">
+        <div class="panel-header">
+          <span class="panel-label">[PREVIEW]</span>
+          <span class="line-count">live · 300ms</span>
+        </div>
+        <iframe id="previewFrame" title="Preview" sandbox="allow-scripts allow-modals allow-forms allow-popups"></iframe>
+      </div>
+    </div>
+
+    <div class="view-actions">
+      <button class="view-btn" id="btnTestar">Testar sua página ↗</button>
+      <button class="view-btn secondary" id="btnFullscreen">[ Preview Full ]</button>
+      <button class="view-btn secondary" id="btnFullscreenEditor">[ Editor Full ]</button>
+    </div>
+
+    <div class="toolbar">
+      <button class="tool-btn" id="btnSave" title="Salvar snippet (Ctrl+S)">[Save]</button>
+      <button class="tool-btn" id="btnLoad" title="Carregar snippet">[Load]</button>
+      <button class="tool-btn" id="btnTemplates" title="Templates prontos">[Templates]</button>
+      <button class="tool-btn" id="btnDownload" title="Baixar como .html">[Download]</button>
+      <button class="tool-btn" id="btnCopy" title="Copiar código">[Copy]</button>
+      <button class="tool-btn" id="btnClear" title="Limpar editor">[Clear]</button>
+    </div>
+
+    <div class="footer">
+      <span class="footer-text">$ git status — yks-html v1.0.0 — ready</span>
+      <span class="footer-status" id="footerStatus">$ ready</span>
+    </div>
+  </div>
+
+  <!-- Templates Modal -->
+  <div class="modal-overlay" id="templatesModal">
+    <div class="modal terminal-modal">
+      <div class="modal-header"><span class="modal-title">$ select template</span><button class="modal-close" id="closeTemplates">[x]</button></div>
+      <div class="modal-body" id="templatesList"></div>
+    </div>
+  </div>
+
+  <!-- Save Modal -->
+  <div class="modal-overlay" id="saveModal">
+    <div class="modal terminal-modal">
+      <div class="modal-header"><span class="modal-title">$ save snippet</span><button class="modal-close" id="closeSave">[x]</button></div>
+      <div class="modal-body">
+        <label class="input-label" for="saveNameInput">&gt; name:</label>
+        <input type="text" id="saveNameInput" class="terminal-input" placeholder="meu-snippet" autocomplete="off">
+        <div class="modal-actions">
+          <button class="tool-btn" id="confirmSave">[confirm]</button>
+          <button class="tool-btn" id="cancelSave">[cancel]</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Modal -->
+  <div class="modal-overlay" id="loadModal">
+    <div class="modal terminal-modal">
+      <div class="modal-header"><span class="modal-title">$ load snippet</span><button class="modal-close" id="closeLoad">[x]</button></div>
+      <div class="modal-body" id="loadList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="shared.js"></script>
+  <script src="templates.js"></script>
+  <script src="storage.js"></script>
+  <script src="editor.js"></script>
+  <script src="preview.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
